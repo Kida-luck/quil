@@ -58,12 +58,43 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px
 nav button{flex:1;max-width:220px;min-height:56px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button[aria-current=page]{color:var(--accent)}
 nav svg,.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 72px);margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;z-index:60;font-size:15px}
+#toast{display:flex;gap:12px;align-items:center;position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 72px);margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;z-index:60;font-size:15px}
+.item{display:flex;gap:12px;align-items:flex-start}
+#toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;min-height:40px;padding:0 4px}
+.sw{position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.sw .item{position:relative;background:var(--card)}
+.under{position:absolute;inset:0;display:flex;align-items:center;padding-left:20px;background:#6b7889;color:#fff;font-weight:700}
+.sw.go .under{background:#22703f}.sw.go .under.back{background:#274690}
+.tick{flex:none;width:26px;height:26px;border:2px solid var(--mute);border-radius:50%;text-align:center;line-height:22px;font-weight:700}.tick.yes{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.folds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.fold{display:flex;gap:8px;align-items:center;min-height:54px;padding:8px 12px;background:var(--card);border:0;border-radius:12px;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.fold.new{background:none;border:1.5px dashed var(--mute);color:var(--accent);justify-content:center}.fi{color:var(--accent);display:flex}
+#selbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px calc(env(safe-area-inset-bottom) + 8px);display:none;gap:8px;align-items:center;z-index:6}
+.selecting #selbar{display:flex}.selecting nav{display:none}
+.pick{border:0;border-radius:18px;padding:18px;width:min(92vw,420px);background:var(--bg);color:var(--ink)}.pick::backdrop{background:#0007}
+.opts{display:grid;gap:8px;margin:14px 0;max-height:52vh;overflow:auto}
+.check{display:flex;gap:12px;align-items:flex-start;margin:0;padding:10px 0;font-size:16px}.check input{flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--accent)}
+.lnk{color:inherit;text-decoration:none;line-height:26px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px;border:1px solid #0003}.q{display:block;font:16px/1.45 var(--serif);overflow-wrap:anywhere}
+#toast.up{bottom:auto;top:calc(env(safe-area-inset-top) + 58px)}
+.item .m.on{color:var(--ok)}
+.bw{position:relative;display:flex}#nbadge{position:absolute;left:15px;top:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#b3261e;color:#fff;font:700 11px/18px var(--sans);text-align:center}
+.person{display:flex;gap:12px;align-items:center;padding:14px 16px}.person b{font:600 17px/1.32 var(--serif)}.person .m{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.glink{display:inline-block;color:var(--accent);font-size:15px;font-weight:600;padding:10px 0 4px;text-decoration:none}
+.newtag{background:#b3261e;color:#fff;font-weight:700;font-size:12px;border-radius:6px;padding:2px 7px;margin-right:7px}
 /* reader */
 #reader{position:fixed;inset:0;background:#7d8692;z-index:20}
 #scroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 58px) 0 calc(env(safe-area-inset-bottom) + 66px)}
 #pages{transform-origin:0 0;position:relative}
-.pg{background:#fff;position:relative;overflow:hidden}
+.pg{background:#fff;position:relative;overflow:hidden;isolation:isolate;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mk{position:absolute;inset:0}.hl{position:absolute;mix-blend-mode:multiply;border-radius:2px}.hl.has::after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#274690}
+.pinm{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50% 50% 50% 4px;border:1.5px solid #18202b;color:#18202b;font-size:16px;padding:0;line-height:1}
+#ann,.ann #rbot{display:none}.ann #ann{display:flex}
+#ann{bottom:0;padding:0 6px env(safe-area-inset-bottom);border-top:1px solid var(--line);justify-content:space-between;gap:0}
+#ann button{padding:0 7px}#ann #thl,#ann #tnote{min-width:42px;border-radius:9px}#thl[aria-pressed=true],#tnote[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.sws{display:flex}.sws button{min-width:38px!important;min-height:44px;border:0;background:none;padding:0!important;display:flex;align-items:center;justify-content:center}
+.sws i{width:26px;height:26px;border-radius:50%;border:1px solid #0004}.sws [aria-pressed=true] i{outline:3px solid var(--accent);outline-offset:2px}
+#mq{font:16px/1.45 var(--serif);max-height:18vh;overflow:auto;margin:4px 0 8px}
 .pg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #reader.night{background:#000}#reader.night .pg{filter:invert(.92) hue-rotate(180deg)}
 .rb{position:absolute;left:0;right:0;background:var(--card);display:flex;align-items:center;gap:4px;z-index:2;transition:transform .2s}
@@ -73,8 +104,8 @@ nav svg,.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 #rbot{bottom:0;padding:0 6px env(safe-area-inset-bottom);border-top:1px solid var(--line);justify-content:space-between}
 .clean #rtop{transform:translateY(-110%)}.clean #rbot{transform:translateY(110%)}
 #rmsg{position:absolute;inset:40% 24px auto;text-align:center;color:#fff;font-weight:600;z-index:1}
-#sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:16px 16px 0 0;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);z-index:4;box-shadow:0 -6px 30px #0005}
-#sheet textarea{height:32vh}
+#sheet,#msheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:16px 16px 0 0;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);z-index:4;box-shadow:0 -6px 30px #0005}
+#sheet textarea{height:32vh}#msheet textarea{min-height:96px;height:16vh}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -83,14 +114,18 @@ nav svg,.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 <nav id="tabs" aria-label="Main">
 <button data-go="library"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg>Library</button>
 <button data-go="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find</button>
+<button data-go="following"><span class="bw"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="8.5" r="3.5"/><path d="M3 19.5c.6-3.6 3.2-5.5 6.500-5.500s5.900 1.900 6.500 5.500M18.500 7v6M15.500 10h6"/></svg><span id="nbadge" hidden></span></span>Following</button>
 <button data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <section id="reader" aria-label="PDF reader" hidden>
 <div id="rtop" class="rb"><button id="rclose">Close</button><span id="rtitle"></span><button id="rnotes">Notes</button></div>
 <div id="scroll"><div id="pages"></div></div><div id="rmsg" role="status"></div>
-<div id="rbot" class="rb"><button id="rout" aria-label="Zoom out">−</button><button id="rin" aria-label="Zoom in">+</button><button id="rpage" aria-label="Go to page"></button><button id="rnight">Night</button></div>
+<div id="rbot" class="rb"><button id="rout" aria-label="Zoom out">−</button><button id="rin" aria-label="Zoom in">+</button><button id="rpage" aria-label="Go to page"></button><button id="rnight">Night</button><button id="rmark">Annotate</button></div>
+<div id="ann" class="rb" role="toolbar" aria-label="Annotate"><button id="thl" aria-label="Highlight text"><svg class="ico" viewBox="0 0 24 24"><path d="M9 14.5 17.5 5l3 2.7-8.6 9.4zM9 14.5l-2.5 4 5.4-1.4M4 21h16"/></svg></button><button id="tnote" aria-label="Add a comment"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.5 4v-4H4zM8 9h8M8 12h5"/></svg></button><span id="cols" class="sws"></span><button id="aundo">Undo</button><button id="adone">Done</button></div>
 <div id="sheet" hidden><div class="row"><strong class="grow">Notes</strong><button class="btn" id="spage"></button><button class="btn pri" id="sdone">Done</button></div><textarea id="snotes" aria-label="Notes" style="margin-top:10px"></textarea></div>
+<div id="msheet" hidden><p id="mq"></p><div class="row"><span id="mcols" class="sws grow"></span><button class="btn bad" id="mdel">Delete</button><button class="btn pri" id="mdone">Done</button></div><textarea id="mnote" aria-label="Comment" placeholder="Add a comment" style="margin-top:10px"></textarea></div>
 </section>
+<div id="selbar"></div>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="pick" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="pickzip" accept=".zip,application/zip" hidden>
